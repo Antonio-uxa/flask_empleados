@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<div class="actions">
+    <a href="/agregar" class="btn-primary">+ Agregar empleado</a>
+</div>
+<h2>Lista de empleados</h2>
+{% if empleados %}
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Cargo</th>
+        <th>Salario</th>
+        <th>Acciones</th>
+    </tr>
+    {% for e in empleados %}
+    <tr>
+        <td>{{e[0]}}</td>
+        <td>{{e[1]}}</td>
+        <td>{{e[2]}}</td>
+        <td>${{e[3]}}</td>
+        <td>
+            <a href="/editar/{{e[0]}}" class="link-edit">Editar</a> |
+            <a href="/eliminar/{{e[0]}}" class="link-delete" onclick="return confirm('¿Está seguro?')">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay empleados registrados.</p>
+{% endif %}
+{% endblock %}
